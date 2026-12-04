@@ -1,4 +1,4 @@
-# Hybrid Data Platform Challenge
+# Data Platform Challenge
 
 **Preparation:** up to 2 hours · **Discussion:** 30 minutes  
 **Format:** one simple architecture diagram and a short decision note. No deployment is required.
