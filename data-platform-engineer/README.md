@@ -1,54 +1,111 @@
-# Platform Engineer Challenge
+# Data Platform Engineer Challenge
 
 ## Introduction
 
-Axpo's data platform serves multiple business domains. The platform team provides shared infrastructure and reusable Terraform modules, while domain teams use the platform to build and operate their own data products.
+Axpo has ambitious goals to become a data-driven company.
+To achieve this, we need to build a modern data platform that enables
+data scientists, data engineers, and business users
+to access, analyze, and consume data in a secure and efficient way.
 
-Different domains can have different owners, data classifications, and regulatory requirements. The platform should make the safe and compliant path repeatable without treating every domain as identical.
+To do so, we need your help to design and implement a data platform.
 
-This challenge focuses on how you would model that work in Terraform. It does not require knowledge of Axpo's internal implementation or access to our repositories.
+## Your Mission, Should You Choose to Accept It:
 
-## Scenario
+### Initial position
 
-A new business domain, **Human Resources**, is joining an existing Azure Databricks-based data platform. The platform already supports multiple domains and environments. HR data is sensitive and must only be accessible to approved identities. Another domain with less restrictive data may be onboarded later.
+Axpo is building a centralized Azure Databricks-based platform with:
 
-The platform team wants a maintainable onboarding pattern that can be reviewed, applied, and operated consistently. Assume Azure core services such as storage, Key Vault, and monitoring are available.
+* Terraform as the source of truth for infrastructure and core governance
 
-## Your task
+* GitHub Actions for CI/CD
 
-Create a small Terraform example that shows how you would onboard the HR domain. You may use real Terraform for the parts you know and clearly mark pseudocode or assumptions for anything outside your experience.
+* Multiple business domains / subsidiaries
 
-Your proposal should make clear:
+Platform users include data scientists, engineers and analysts who need “safe playgrounds” and controlled promotion paths. 
+You can assume Azure core services are available (Storage, Key Vault, IoT Hub, Log Analytics, etc.).
 
-1. **Reusable platform and domain configuration:** What is owned by the platform team, what is configured per domain, and how do the two connect?
-2. **Environment support:** How would the pattern handle development, test, and production without duplicating everything or accidentally sharing sensitive data?
-3. **Access boundaries:** How would you represent domain ownership and least-privilege access? Include at least one concrete example, such as catalog/schema grants, storage access, or an external location.
-4. **Regulatory differences:** How would the design express different data classification or regulatory needs between HR and another domain? Explain which controls are enforced centrally and which are domain-specific.
-5. **Change and review:** How would a change to a shared module be tested and introduced to existing domains?
+### Rules
 
-You do not need to provision a complete working platform. Focus on the Terraform structure, interfaces, and a small representative resource or policy.
+* read the whole README.md carefully
+* don't solve everything, focus on what you think is most important
+* be creative and pragmatic
+* be prepared to present your results and answer (live, related) questions
 
-## Deliverables
+### Tasks overview & scoring
 
-- A small Terraform code sample or repository-style file layout.
-- A short README describing the assumptions, how HR is onboarded, and how a second domain would be added.
-- A brief explanation of the main design choices and trade-offs.
+All tasks are required.
 
-## Time and format
+We evaluate tasks with the following weighting:
+- **Task 1 (Design): 40%**
+- **Task 2 (Terraform): 40%**
+- **Task 3 (IoT ingestion): 20%**
 
-- Spend **up to 3 hours** preparing.
-- Walk us through your proposal in **10 minutes**, followed by discussion.
-- You do not need Azure credentials or a deployed environment. Validation with `terraform fmt` or `terraform validate` is welcome but not required.
-- If a requirement is unclear, state the question you would raise with the platform, security, or domain team.
+Recommended time split (to match the weighting):
+- Task 1: ~60 minutes prep — present in 10 minutes
+- Task 2: ~60 minutes prep — present in 10 minutes
+- Task 3: ~30 minutes prep — present in 5 minutes
 
-## What we look for
+### Task 1: 👩‍🎨 Design a Data Platform
+Draft a high-level architecture for Axpo’s data platform on Azure Databricks.
 
-- Clear Terraform boundaries between shared platform capabilities and domain configuration.
-- A pattern that can be reused across domains and environments.
-- Practical access controls and an explicit treatment of sensitive or regulated data.
-- Safe handling of shared-module changes and existing consumers.
-- A concise explanation of assumptions, trade-offs, and open questions.
+**Must address (explicitly):**
 
-There is no single expected module structure or regulatory framework. We are interested in how you make requirements explicit and turn them into repeatable, reviewable infrastructure.
+**1. Environment strategy**
+* how do you separate platform engineering changes from data product changes? 
+* How do you handle dev/test/prod when customers of the platform (Data scientists/engineers/analysts) need dev/test too?
 
-Good luck, and we look forward to discussing your approach.
+**2. Data sharing model across teams/domains**
+* How do teams publish and consume “data products”?
+* How do you prevent “copy-paste data silos”?
+
+**3. Responsibility split**
+* What does the platform team own vs what data product teams own?
+
+**4. Security & governance at the right level**
+* Identity model, least privilege, separation of duties, data access patterns
+* How do we handle multi-region/multi-tenant requirements (high-level)?
+
+**5. Operationalization**
+* Monitoring/alerting, cost controls, and incident basics (even if high-level)
+* Data contract approach (schema + quality expectations)
+
+> Keep it crisp: say 5 slides, 10 minutes.
+
+### Task 2: 👷 Implementation phase
+Implement a small Terraform design that onboards a new business domain into the platform.
+Assume the new domain is **"Human Resources"**.
+
+**Context**: Axpo onboards many business domains over time. Each domain must have clear ownership boundaries.
+We also want onboarding to be repeatable and maintainable as the number of domains grows.
+
+**Deliverable**: A small Terraform codebase (module(s) + example usage) that provisions the minimum resources needed to onboard a new domain.
+
+**Must demonstrate**
+- a clear separation between **platform-managed** resources and **domain-managed** resources
+- at least one of:
+  - Unity Catalog catalog/schema + grants
+  - external location + credential + grants
+- how you would support **multiple environments** (dev/test/prod) in code (structure/variables/workspaces/stacks)
+
+**Nice to have**
+- naming conventions and tagging strategy
+- a short README explaining:
+  - what the platform team needs to provide
+  - what the domain team needs to do
+  - how a second domain would be added
+
+> You don’t need everything runnable, but it should be clear, idiomatic, and scalable to many domains.
+
+### Task 3: 🕵️‍♂️ It's all about the details
+
+In Axpo many data are directly arriving from IoT Sensors. Could you design a solution to ingest data from IoT sensors into a data platform? Which tools would you use and why? What are the most important aspects to consider?
+
+Hint: Considering the amount of data it would be great to have a solution that scales well!
+
+> Highlight only technical details you think are relevant and present your solution in 5 min.
+
+## THE END
+
+We're looking forward to your results and are excited to discuss them with you.
+
+Good luck and have fun! 🚀
